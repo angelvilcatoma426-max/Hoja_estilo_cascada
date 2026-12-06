@@ -1,0 +1,2 @@
+Esta carpeta se llena sola: al ejecutar "npm run build" (o "npm run dev")
+Tailwind genera aquí el archivo estilos.css.
