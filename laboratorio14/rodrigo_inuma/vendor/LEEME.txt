@@ -1,0 +1,4 @@
+Coloca aquí los dos archivos de Bootstrap 5.3.8 (bootstrap-5.3.8-dist.zip):
+  css/bootstrap.min.css     -> vendor/bootstrap.min.css
+  js/bootstrap.bundle.min.js -> vendor/bootstrap.bundle.min.js
+Conserva exactamente esos nombres.
