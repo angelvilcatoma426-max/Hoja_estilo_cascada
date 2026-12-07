@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GAME LIVE CENTER | Registrar Tarjeta</title>
+    <link href="../../css/registrar-tarjeta.css" rel="stylesheet" />
+    <link href="../../css/style.css" rel="stylesheet" />
+    <link href="../../css/frameworks/tailwind.css" rel="stylesheet" />
+    <link href="../../css/frameworks/bootstrap.scoped.css" rel="stylesheet" />
+    <link href="../../css/frameworks/ajustes.css" rel="stylesheet" />
+</head>
+<div class="modal-exito" id="modalExito">
+    <div class="modal-contenido">
+        <h2>Registro exitoso</h2>
+        <p>Tu tarjeta fue registrada correctamente.</p>
+        <button id="cerrarModal" type="button">Aceptar</button>
+    </div>
+</div>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <h1>🎮 GAME LIVE CENTER</h1>
+            </div>
+
+
+
+            <div class="nav-derecha"><input class="menu-toggle" id="menu-toggle" type="checkbox" />
+                <div class="perfil-cliente">
+                    <button aria-label="Perfil de usuario" class="perfil-icono" id="perfilIcono" type="button">
+                        <img alt="Perfil" id="perfilAvatar" src="" style="display:none;" />
+                        <svg fill="none" height="22" id="perfilIconoDefault" stroke="currentColor" stroke-width="2"
+                            viewbox="0 0 24 24" width="22">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+                        </svg>
+                    </button>
+                    <div class="perfil-tooltip" id="perfilTooltip">
+                        <p class="perfil-tooltip-nombre" id="tooltipNombre"></p>
+                        <p class="perfil-tooltip-correo" id="tooltipCorreo"></p>
+                    </div>
+                </div><label class="hamburguesa" for="menu-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <ul class="menu">
+                    <li><a href="../../index.html">Inicio</a></li>
+                    <li><a href="../catalogo/index.html">Catálogo</a></li>
+                    <li><a href="../soporte/index.html">Soporte</a></li>
+                    <li><a href="../login/index.html">Login</a></li>
+                    <li><a href="../nosotros/index.html">Nosotros</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="perfil-modal-overlay" id="perfilModalOverlay">
+            <div class="perfil-modal">
+                <button class="perfil-modal-cerrar" id="perfilModalCerrar" type="button">✕</button>
+                <div class="perfil-modal-avatar-wrap">
+                    <img alt="Foto de perfil" id="modalAvatar" src="" />
+                    <label class="perfil-cambiar-foto" for="perfilAvatarInput">Cambiar foto</label>
+                    <input accept="image/*" hidden="" id="perfilAvatarInput" type="file" />
+                </div>
+                <h3 id="modalNombre"></h3>
+                <p class="perfil-dato"><strong>Correo</strong><span id="modalCorreo"></span></p>
+                <p class="perfil-dato"><strong>ID de cuenta</strong><span id="modalId"></span></p>
+                <button class="perfil-logout" id="perfilLogout" type="button">Cerrar sesión</button>
+            </div>
+        </div>
+    </header>
+    <section class="tw-mx-auto tw-grid tw-max-w-5xl tw-items-center tw-gap-10 tw-px-4 tw-py-16 lg:tw-grid-cols-2">
+        <!-- Tailwind: columna informativa y tarjeta decorativa -->
+        <div>
+            <h1 class="tw-mb-5 tw-text-5xl tw-font-extrabold tw-leading-tight tw-text-glc-neon">Registrar<br />Tarjeta</h1>
+            <p class="tw-mb-8 tw-text-lg tw-text-glc-text">
+                Guarda tu método de pago de forma segura para
+                comprar videojuegos, gift cards y promociones exclusivas.
+            </p>
+            <div class="tw-flex tw-h-48 tw-max-w-sm tw-flex-col tw-justify-between tw-rounded-2xl tw-bg-gradient-to-br tw-from-glc-neon2 tw-to-glc-bg2 tw-p-6 tw-shadow-2xl tw-shadow-glc-neon/20" aria-hidden="true">
+                <span class="tw-text-sm tw-font-bold tw-tracking-widest tw-text-black/70">GAME LIVE CENTER</span>
+                <span class="tw-text-2xl tw-font-semibold tw-tracking-[0.25em] tw-text-white">•••• •••• •••• ••••</span>
+                <span class="tw-text-xs tw-uppercase tw-tracking-widest tw-text-white/80">Titular de la tarjeta</span>
+            </div>
+        </div>
+        <!-- Bootstrap: formulario (.form-floating, .row/.col, .invalid-feedback, .btn) -->
+        <div class="fw-bs tw-rounded-2xl tw-border tw-border-glc-border tw-bg-glc-panel2 tw-p-8 tw-shadow-xl" data-bs-theme="dark">
+            <h2 class="h3 text-success">Datos de la Tarjeta</h2>
+            <p class="text-secondary mb-4">Completa la información de tu tarjeta</p>
+            <form id="formTarjeta" novalidate="">
+                <div class="mb-3">
+<div class="form-floating">
+<input class="form-control" id="nombreTitular" placeholder="Nombre del titular" required="" aria-describedby="err-nombre" type="text" />
+<label for="nombreTitular">Nombre del titular</label>
+<div aria-live="polite" class="invalid-feedback error-message" id="err-nombre"></div>
+</div>
+                </div>
+                <div class="mb-3">
+<div class="form-floating">
+<input class="form-control" id="numeroTarjeta" placeholder="Número de tarjeta" inputmode="numeric" maxlength="19" required="" aria-describedby="err-numero" type="text" />
+<label for="numeroTarjeta">Número de tarjeta</label>
+<div aria-live="polite" class="invalid-feedback error-message" id="err-numero"></div>
+</div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-6">
+<div class="form-floating">
+<input class="form-control" id="fecha" placeholder="MM/AA" inputmode="numeric" maxlength="5" required="" aria-describedby="err-fecha" type="text" />
+<label for="fecha">MM/AA</label>
+<div aria-live="polite" class="invalid-feedback error-message" id="err-fecha"></div>
+</div>
+                    </div>
+                    <div class="col-6">
+<div class="form-floating">
+<input class="form-control" id="cvv" placeholder="CVV" inputmode="numeric" maxlength="4" required="" aria-describedby="err-cvv" type="text" />
+<label for="cvv">CVV</label>
+<div aria-live="polite" class="invalid-feedback error-message" id="err-cvv"></div>
+</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+<div class="form-floating">
+<input class="form-control" id="banco" placeholder="Banco (opcional)"  aria-describedby="err-banco" type="text" />
+<label for="banco">Banco (opcional)</label>
+<div aria-live="polite" class="invalid-feedback error-message" id="err-banco"></div>
+</div>
+                </div>
+                <button class="btn btn-success btn-lg w-100 fw-bold" disabled="" id="guardarBtn" type="submit">
+                    Guardar Tarjeta
+                </button>
+            </form>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-contenido">
+            <div>
+                <h4>GAME LIVE CENTER</h4>
+                <p>Tu tienda digital de videojuegos favorita.</p>
+            </div>
+            <div>
+                <h4>Redes</h4>
+                <p>Facebook</p>
+                <p>Instagram</p>
+                <p>TikTok</p>
+                <p>Discord</p>
+            </div>
+            <div>
+                <h4>Contacto</h4>
+                <li><a href="../soporte/index.html">soporte@gamelivecenter.com</a></li>
+                <p></p>
+                <p>+51 978 563 753</p>
+            </div>
+        </div>
+        <p class="copy">
+            © 2026 GAME LIVE CENTER - Todos los derechos reservados
+        </p>
+    </footer>
+   <!-- Reemplaza el bloque <script> actual de registrar-tarjeta.html con este: -->
+    <script>
+        // === 1. CONTROL DE ACCESO (INTEGRADO CON MAIN.JS) ===
+        document.addEventListener('DOMContentLoaded', () => {
+            const sesionActiva = localStorage.getItem('gamelive-sesion');
+            if (!sesionActiva) {
+                alert('Acceso denegado. Por favor, inicia sesión para registrar una tarjeta.');
+                window.location.href = '../login/index.html'; // Redirige al login
+            }
+        });
+
+        // === 2. CÓDIGO DE VALIDACIONES DE TARJETA ===
+        const form = document.getElementById('formTarjeta');
+        const nombreInput = document.getElementById('nombreTitular');
+        const numeroInput = document.getElementById('numeroTarjeta');
+        const fechaInput = document.getElementById('fecha');
+        const cvvInput = document.getElementById('cvv');
+        const bancoInput = document.getElementById('banco');
+        const guardarBtn = document.getElementById('guardarBtn');
+        const modal = document.getElementById('modalExito');
+
+        function setError(input, message) {
+            const err = document.getElementById('err-' + input.id.replace(/[^a-z0-9]/gi, '').replace(/numeroTarjeta/, 'numero'));
+            if (err) {
+                err.textContent = message;
+                input.classList.add('input-error', 'is-invalid');
+            }
+        }
+
+        function clearError(input) {
+            const err = document.getElementById('err-' + input.id.replace(/[^a-z0-9]/gi, '').replace(/numeroTarjeta/, 'numero'));
+            if (err) {
+                err.textContent = '';
+                input.classList.remove('input-error', 'is-invalid');
+            }
+        }
+
+        function onlyDigits(value) {
+            return value.replace(/\D/g, '');
+        }
+
+        function formatCardNumber(value) {
+            const digits = onlyDigits(value).substring(0, 16);
+            return digits.replace(/(.{4})/g, '$1 ').trim();
+        }
+
+        numeroInput.addEventListener('input', () => {
+            numeroInput.value = formatCardNumber(numeroInput.value);
+            validateNumero();
+            updateFormState();
+        });
+
+        cvvInput.addEventListener('input', () => {
+            cvvInput.value = onlyDigits(cvvInput.value).substring(0, 4);
+            validateCVV();
+            updateFormState();
+        });
+
+        fechaInput.addEventListener('input', () => {
+            let v = onlyDigits(fechaInput.value).substring(0, 4);
+            if (v.length > 2) v = v.substring(0, 2) + '/' + v.substring(2);
+            fechaInput.value = v;
+            validateFecha();
+            updateFormState();
+        });
+
+        nombreInput.addEventListener('input', () => {
+            if (nombreInput.value.trim().length > 0) clearError(nombreInput);
+            updateFormState();
+        });
+
+        bancoInput.addEventListener('input', () => {
+            clearError(bancoInput);
+        });
+
+        function validateNombre() {
+            const v = nombreInput.value.trim();
+            if (v.length < 3) {
+                setError(nombreInput, 'Ingresa el nombre del titular (mín. 3 caracteres).');
+                return false;
+            }
+            clearError(nombreInput);
+            return true;
+        }
+
+        function validateNumero() {
+            const digits = onlyDigits(numeroInput.value);
+            if (digits.length !== 16) {
+                setError(numeroInput, 'La tarjeta debe tener exactamente 16 dígitos.');
+                return false;
+            }
+            clearError(numeroInput);
+            return true;
+        }
+
+        function validateCVV() {
+            const digits = onlyDigits(cvvInput.value);
+            if (digits.length < 3 || digits.length > 4) {
+                setError(cvvInput, 'El CVV debe tener 3 o 4 dígitos.');
+                return false;
+            }
+            clearError(cvvInput);
+            return true;
+        }
+
+        function validateFecha() {
+            const v = fechaInput.value;
+            const match = v.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+            if (!match) {
+                setError(fechaInput, 'Fecha inválida. Usa MM/AA.');
+                return false;
+            }
+            const month = parseInt(match[1], 10);
+            const year = parseInt(match[2], 10) + 2000;
+            const now = new Date();
+            const exp = new Date(year, month - 1, 1);
+            const lastOfMonth = new Date(exp.getFullYear(), exp.getMonth() + 1, 0);
+            if (lastOfMonth < now) {
+                setError(fechaInput, 'La tarjeta está vencida.');
+                return false;
+            }
+            clearError(fechaInput);
+            return true;
+        }
+
+        function updateFormState() {
+            const valid = validateNombre() & validateNumero() & validateCVV() & validateFecha();
+            guardarBtn.disabled = !valid;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const okNombre = validateNombre();
+            const okNumero = validateNumero();
+            const okCVV = validateCVV();
+            const okFecha = validateFecha();
+
+            if (!(okNombre && okNumero && okCVV && okFecha)) {
+                const firstInvalid = document.querySelector('.input-error');
+                if (firstInvalid) firstInvalid.focus();
+                return;
+            }
+
+            // === ASOCIAR TARJETA AL CORREO ACTIVO EN EL STORAGE ===
+            const correoSesion = localStorage.getItem('gamelive-sesion');
+            if (correoSesion) {
+                const tarjetaGuardada = {
+                    titular: nombreInput.value.trim(),
+                    // Guardamos la tarjeta con enmascaramiento por seguridad
+                    numero: '•••• •••• •••• ' + onlyDigits(numeroInput.value).slice(-4),
+                    banco: bancoInput.value.trim() || 'No especificado'
+                };
+
+                // Se guarda la tarjeta en un registro específico por usuario.
+              
+                localStorage.setItem(`tarjeta_${correoSesion}`, JSON.stringify(tarjetaGuardada));
+
+                // se sincroniza con el objeto del usuario dentro de gamelive-usuarios.
+                // vista de “Ver más” puede mostrar la tarjeta .
+                const usuariosGuardados = JSON.parse(localStorage.getItem('gamelive-usuarios') || localStorage.getItem('gamelive-cuentas') || '[]');
+                const usuarioActual = Array.isArray(usuariosGuardados)
+                    ? usuariosGuardados.find((usuario) => usuario.correo === correoSesion)
+                    : null;
+
+                if (usuarioActual) {
+                    const tarjetasActuales = Array.isArray(usuarioActual.tarjetas) ? usuarioActual.tarjetas : [];
+                    const yaExiste = tarjetasActuales.some((tarjeta) => tarjeta.numero === tarjetaGuardada.numero);
+
+                    if (!yaExiste) {
+                        usuarioActual.tarjetas = [
+                            ...tarjetasActuales,
+                            {
+                                tipo: tarjetaGuardada.banco,
+                                numero: tarjetaGuardada.numero,
+                                titular: tarjetaGuardada.titular
+                            }
+                        ];
+
+                        localStorage.setItem('gamelive-usuarios', JSON.stringify(usuariosGuardados));
+                    }
+                }
+            }
+
+            modal.classList.add('activo');
+            form.reset();
+            guardarBtn.disabled = true;
+        });
+
+        document.getElementById('cerrarModal').addEventListener('click', function () {
+            modal.classList.remove('activo');
+        });
+        document.getElementById('modalExito').addEventListener('click', function (e) {
+            if (e.target === this) {
+                this.classList.remove('activo');
+            }
+        });
+
+        // Initialize state
+        updateFormState();
+    </script>
+    <script src="../../js/main.js"></script>
+</body>
+
+</html>

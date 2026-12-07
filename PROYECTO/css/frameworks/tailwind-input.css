@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+
+/* Sin preflight, los bordes de Tailwind necesitan ancho 0 y estilo solid de base */
+@layer base {
+  [class*="tw-border"] { border-width: 0; border-style: solid; border-color: #222; }
+}
+
+@tailwind utilities;

@@ -166,7 +166,7 @@ body {
   width: 350px;
   padding: 14px;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   outline: none;
 }
 .buscador button {
@@ -175,7 +175,7 @@ body {
   font-weight: bold;
   transition: 0.3s;
   padding: 14px 25px;
-  border-radius: 6px;
+  border-radius: 8px;
   background: #00ff88;
   color: black;
 }
@@ -253,8 +253,8 @@ body {
   height: 300px;
   object-fit: cover;
   object-position: center;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
 }
 @media (max-width: 1200px) {
   .home-section.proximos .card img {
@@ -349,7 +349,7 @@ body {
 .card {
   background: #111;
   border: 1px solid #222;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #151515;
   overflow: hidden;
   display: flex;
@@ -391,7 +391,7 @@ body {
   width: calc(100% - 40px);
   margin: 0 auto 15px;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #0d3b8a;
   color: #ffffff;
   font-size: 16px;
@@ -529,7 +529,7 @@ body {
   background: linear-gradient(90deg, #00ff88, #0d3b8a);
   color: #000;
   padding: 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   margin-bottom: 10px;
   text-align: center;
 }
@@ -613,7 +613,7 @@ body {
 .beneficio {
   background: #181818;
   padding: 30px;
-  border-radius: 10px;
+  border-radius: 12px;
   text-align: center;
   border: 1px solid #222;
 }

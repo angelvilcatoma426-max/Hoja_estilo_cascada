@@ -1,7 +1,23 @@
 {
-  "name": "proyecto",
+  "name": "game-live-center",
   "version": "1.0.0",
-  "description": "Documentación general del proyecto.",
+  "description": "GAME LIVE CENTER - LESS + frameworks CSS (Bootstrap, Tailwind, Materialize) en 11 paginas",
+  "private": true,
+  "scripts": {
+    "build": "lessc less/mortalkombat11.less css/Mortalcombat11.css && lessc less/marvel-spiderman-remastered.less css/MarvelSpiderManRemaster.css && lessc less/pragmata.less css/PRAGMATA.css && lessc less/no-mans-sky.less css/no-mans-sky.css && lessc less/terraria.less css/terraria.css && lessc less/catalogo.less css/catalogo.css && lessc less/login.less css/login.css && lessc less/registrar-tarjeta.less css/registrar-tarjeta.css && lessc less/style.less css/style.css && lessc less/soporte.less css/soporte.css && lessc less/nosotros.less css/nosotros.css",
+    "watch:style": "lessc --watch less/style.less css/style.css",
+    "build:tailwind": "tailwindcss -c tailwind.config.js -i css/frameworks/tailwind-input.css -o css/frameworks/tailwind.css --minify",
+    "build:frameworks": "node scripts/scope-frameworks.js"
+  },
+  "devDependencies": {
+    "less": "^4.9.1",
+    "less-watch-compiler": "^1.19.9",
+    "tailwindcss": "3.4.17",
+    "bootstrap": "5.3.8",
+    "materialize-css": "1.0.0",
+    "postcss": "^8.4.0",
+    "postcss-prefix-selector": "^1.16.0"
+  },
   "main": "index.js",
   "dependencies": {
     "commander": "^15.0.0",
@@ -12,7 +28,6 @@
     "graceful-fs": "^4.2.11",
     "iconv-lite": "^0.6.3",
     "is-what": "^4.1.16",
-    "less-watch-compiler": "^1.19.9",
     "lodash.merge": "^4.6.2",
     "make-dir": "^5.1.0",
     "mime": "^1.6.0",
@@ -27,12 +42,6 @@
     "sax": "^1.6.1",
     "source-map": "^0.6.1",
     "stream-parser": "^0.3.1"
-  },
-  "devDependencies": {
-    "less": "^4.9.1"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",

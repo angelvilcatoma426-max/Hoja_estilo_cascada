@@ -1,0 +1,114 @@
+/* ============================================================
+   GAME LIVE CENTER - ajustes de marca sobre los frameworks
+   (se carga DESPUÉS de tailwind / bootstrap / materialize).
+   Nada de esto se compila con LESS: es CSS plano a propósito.
+   ============================================================ */
+
+/* ---------- Bootstrap (solo dentro de .fw-bs) ---------- */
+.fw-bs {
+  --bs-body-bg: transparent;
+  --bs-body-color: #e9e9e9;
+  --bs-success: #00cc6a;
+  --bs-success-rgb: 0, 204, 106;
+  --bs-link-color: #00ff88;
+  --bs-link-hover-color: #66ffb8;
+  background: transparent;
+  color: #e9e9e9;
+  font-family: Arial, sans-serif;
+}
+.fw-bs .btn-success {
+  --bs-btn-bg: #00cc6a;
+  --bs-btn-border-color: #00cc6a;
+  --bs-btn-color: #0b0f0c;
+  --bs-btn-hover-bg: #00ff88;
+  --bs-btn-hover-border-color: #00ff88;
+  --bs-btn-hover-color: #0b0f0c;
+  --bs-btn-active-bg: #00a85a;
+  --bs-btn-active-border-color: #00a85a;
+  --bs-btn-active-color: #0b0f0c;
+  --bs-btn-disabled-bg: #1d3a2b;
+  --bs-btn-disabled-border-color: #1d3a2b;
+  --bs-btn-disabled-color: #7c8f85;
+}
+.fw-bs .form-control, .fw-bs .form-select {
+  background-color: #181818;
+  border-color: #2a2a2a;
+  color: #fff;
+}
+.fw-bs .form-control:focus, .fw-bs .form-select:focus {
+  border-color: #00ff88;
+  box-shadow: 0 0 0 .25rem rgba(0, 255, 136, .2);
+  background-color: #181818;
+}
+.fw-bs .form-floating > label { color: #9aa; }
+.fw-bs .form-check-input:checked { background-color: #00cc6a; border-color: #00cc6a; }
+.fw-bs .form-check-input:focus { border-color: #00ff88; box-shadow: 0 0 0 .25rem rgba(0, 255, 136, .2); }
+.fw-bs .accordion {
+  --bs-accordion-bg: #111;
+  --bs-accordion-color: #ddd;
+  --bs-accordion-border-color: #222;
+  --bs-accordion-btn-bg: #151515;
+  --bs-accordion-btn-color: #00ff88;
+  --bs-accordion-active-bg: #132018;
+  --bs-accordion-active-color: #00ff88;
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(0, 255, 136, .2);
+}
+.fw-bs .glc-panel-bs { background: #111; border: 1px solid rgba(0, 255, 136, .35); box-shadow: 0 0 24px rgba(0, 255, 136, .08); }
+@media (min-width: 992px) { .fw-bs .glc-panel-bs { position: sticky; top: 20px; } }
+.fw-bs .glc-precio { color: #00ff88; }
+.fw-bs .glc-sub { color: #66f46b; }
+.fw-bs .table-dark { --bs-table-bg: #111; --bs-table-striped-bg: #181818; --bs-table-color: #ddd; --bs-table-border-color: #222; }
+.fw-bs .alert { margin-bottom: 0; }
+.fw-bs a { text-decoration: none; }
+
+/* ---------- Materialize / Material Design (solo dentro de .fw-mz) ---------- */
+.fw-mz { color: #ddd; font-family: Arial, sans-serif; line-height: 1.5; }
+.fw-mz .glc-titulo { font-size: 2.4rem; color: #fff; margin: 1.5rem 0 1.5rem; font-weight: 700; }
+.fw-mz .glc-card, .fw-mz .glc-collapsible, .fw-mz .glc-collapsible li { background: #151515; color: #ddd; border-color: #222; }
+.fw-mz .glc-card { border-radius: 12px; }
+.fw-mz .mz-card .card-title, .fw-mz .mz-card .card-title.activator { color: #00ff88; font-weight: 700; }
+.fw-mz .mz-card .card-action { border-top: 1px solid #222; text-align: center; }
+.fw-mz .mz-card .card-action a:not(.btn):not(.btn-large):not(.btn-small):not(.btn-flat) { color: #00ff88; }
+.fw-mz .glc-info { margin: 0 0 .8rem; color: #ccc; }
+.fw-mz .glc-info strong { color: #00ff88; }
+.fw-mz .glc-texto { margin: 0 0 1rem; color: #ccc; line-height: 1.8; }
+.fw-mz .glc-sub { color: #66f46b; font-weight: 700; margin: 1.5rem 0 .8rem; font-size: 1.3rem; }
+.fw-mz .glc-precio { display: block; color: #00ff88; font-size: 2.2rem; font-weight: 700; margin-bottom: .8rem; }
+.fw-mz .btn, .fw-mz .btn-large, .fw-mz .btn-small { background-color: #00cc6a; color: #0b0f0c; font-weight: 700; }
+.fw-mz .btn:hover, .fw-mz .btn-large:hover, .fw-mz .btn-small:hover { background-color: #00ff88; }
+.fw-mz .tabs { background-color: #151515; }
+.fw-mz .tabs .tab a { color: #aaa; }
+.fw-mz .tabs .tab a:hover, .fw-mz .tabs .tab a.active { color: #00ff88; background: transparent; }
+.fw-mz .tabs .indicator { background-color: #00ff88; }
+.fw-mz .collapsible { border: 1px solid #222; box-shadow: none; }
+.fw-mz .collapsible-header { background: #151515; color: #00ff88; font-weight: 700; border-bottom: 1px solid #222; }
+.fw-mz .collapsible-body { background: #111; border-bottom: 1px solid #222; padding: 1.5rem; }
+.fw-mz table.striped > tbody > tr:nth-child(odd) { background-color: rgba(255, 255, 255, .05); }
+.fw-mz table { color: #ddd; }
+.fw-mz thead th { color: #00ff88; border-bottom: 2px solid #00ff88; }
+.fw-mz td { border-radius: 0; }
+.fw-mz .glc-etiqueta { color: #00ff88; font-weight: 700; }
+.fw-mz a { color: #00ff88; }
+.fw-mz .chip { background: #132018; color: #00ff88; }
+.fw-mz .mz-card .card-content p.glc-info { margin: 0 0 .8rem; }
+.fw-mz .mz-card .card-content p.glc-texto { margin: 0 0 1rem; }
+.fw-mz .collapsible-body p.glc-texto { margin: 0 0 1rem; }
+.fw-bs .btn-outline-success {
+  --bs-btn-color: #00ff88;
+  --bs-btn-border-color: #00cc6a;
+  --bs-btn-hover-bg: #00cc6a;
+  --bs-btn-hover-border-color: #00cc6a;
+  --bs-btn-hover-color: #0b0f0c;
+  --bs-btn-active-bg: #00a85a;
+  --bs-btn-active-border-color: #00a85a;
+  --bs-btn-active-color: #0b0f0c;
+}
+.fw-bs .accordion-button { font-size: 1.05rem; font-weight: 700; }
+.fw-bs h2:not([class*="text-"]) { color: #fff; }
+.fw-bs .invalid-feedback { color: #ff5c5c; }
+.fw-mz strong, .fw-mz b { font-weight: 700; }
+.fw-mz .btn[class*="darken"], .fw-mz .btn.pink, .fw-mz .btn.indigo { color: #fff; }
+.fw-mz .row.glc-igual { display: flex; flex-wrap: wrap; }
+.fw-mz .row.glc-igual > .col { display: flex; }
+.fw-mz .row.glc-igual .mz-card { width: 100%; }
+.fw-bs h2.h3, .fw-bs h3.h4 { font-weight: 700; }
