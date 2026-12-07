@@ -1,3 +1,1 @@
-Guarda aquí tus capturas (mínimo 5): móvil, escritorio, foco de teclado,
-tema oscuro y búsqueda o diálogo. Añade también la captura del reto en
-claro y oscuro y la salida de "npm run build".
+sss
