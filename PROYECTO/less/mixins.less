@@ -1,3 +1,4 @@
+@import "motion-mixins.less";
 
 
 // Transición
@@ -6,16 +7,14 @@
 }
 
 // Header producto
+// Nota: el <header> ya NO lleva su propio fondo/padding/borde aquí.
+// Esos estilos ahora viven únicamente en ".navbar" (css/style.css),
+// que es compartido por TODAS las páginas (incluida la del inicio).
+// Antes, esta regla duplicaba fondo+padding sobre el <header> exterior
+// mientras ".navbar" (el <nav> interior) traía los suyos propios,
+// y eso producía el efecto de "marco dentro del marco" visible en las
+// páginas de producto.
 .header-producto() {
-    header {
-        background: @color-fondo-header;
-        padding: 20px 50px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 2px solid @color-borde-header;
-    }
-
     .logo h1 {
         color: @color-acento-principal;
         font-size: 28px;
@@ -134,9 +133,16 @@
     }
 
     .juego-principal {
-        display: grid;
-        grid-template-columns: 70% 28%;
+        // T11: base con flexbox; Grid solo si el navegador lo soporta
+        display: flex;
+        flex-wrap: wrap;
         gap: 30px;
+
+        @supports (display: grid) {
+            display: grid;
+            grid-template-columns: 70% 28%;
+        }
+
         margin-bottom: @espaciado-media-y-media;
         align-items: start;
     }
@@ -321,6 +327,52 @@
     }
 
     .footer-comun();
+
+    // ===== SEMANAS 9, 10 y 11 (se aplica a las 5 paginas de juego) =====
+    // T9 - Animaciones
+    .detalle-juego {
+        .animar(entradaSuave, @anim-media, @curva-salida, 0s, 1, normal, both);
+    }
+    .slide.activo .media-principal {
+        .animar(fundir, @anim-media, ease-out, 0s, 1, normal, both);   // cada cambio de imagen aparece en fundido
+    }
+    .precio-box:hover .precio {
+        .animar(latido, 0.9s, ease-in-out, 0s, 1, normal, none);
+    }
+
+    // T10 - Transiciones y transformaciones (declaradas en el estado base)
+    .miniaturas img {
+        .transicionar(~"transform, border-color, box-shadow", @t-normal, ease);
+
+        &:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+        }
+    }
+    .flecha {
+        .transicionar(~"transform, background-color, color", @t-corta, ease);
+
+        &:hover  { transform: scale(1.1); }
+        &:active { transform: scale(0.94); }
+    }
+    .precio-box button:hover {
+        transform: translateY(-2px);
+    }
+
+    // T11 - Compatibilidad
+    .galeria {                       // respaldo flex cuando no hay Grid
+        flex: 1 1 60%;
+        min-width: 0;
+    }
+    .info-juego {
+        flex: 1 1 260px;
+        position: -webkit-sticky;    // Safari antiguo
+        position: sticky;
+    }
+    .miniaturas {                    // ocultar scroll tambien en Firefox y Edge antiguo
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
 
     .requisitos-intro {
         margin-bottom: @espaciado-base;

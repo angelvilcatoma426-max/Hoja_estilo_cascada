@@ -1,0 +1,2 @@
+Guarda aquí tus capturas: 360 px, 768 px, 1280 px, menú móvil, foco de teclado,
+diálogo, tema oscuro, y la salida de "npm test" y "npm run build".
